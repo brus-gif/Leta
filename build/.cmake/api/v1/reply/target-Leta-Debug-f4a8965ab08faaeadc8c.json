@@ -251,7 +251,8 @@
 				6,
 				7,
 				8,
-				9
+				9,
+				10
 			]
 		}
 	],
@@ -310,6 +311,15 @@
 				1
 			],
 			"path" : "Leta/include/Leta/types.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"backtraces" : 
+			[
+				1
+			],
+			"path" : "Leta/src/logger/appender_impl.h",
 			"sourceGroupIndex" : 1
 		},
 		{

@@ -41,6 +41,7 @@
 				"/home/brus/github/Leta/Leta/include/Leta/logger/log_level.h",
 				"/home/brus/github/Leta/Leta/include/Leta/macros.h",
 				"/home/brus/github/Leta/Leta/include/Leta/types.h",
+				"/home/brus/github/Leta/Leta/src/logger/appender_impl.h",
 				"/home/brus/github/Leta/Leta/src/logger/buffer.h",
 				"/home/brus/github/Leta/Leta/src/logger/buffer_config.h",
 				"/home/brus/github/Leta/Leta/src/logger/formatter.h",
