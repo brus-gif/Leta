@@ -28,7 +28,9 @@
 			"expression" : "/home/brus/github/Leta/Leta/*.cc",
 			"paths" : 
 			[
-				"/home/brus/github/Leta/Leta/src/logger/formatter.cc"
+				"/home/brus/github/Leta/Leta/src/logger/apender.cc",
+				"/home/brus/github/Leta/Leta/src/logger/formatter.cc",
+				"/home/brus/github/Leta/Leta/src/logger/log_level.cc"
 			],
 			"recurse" : true
 		},
