@@ -12,23 +12,20 @@ add_library(Leta_options INTERFACE)
 # - $<CXX_COMPILER_ID:GNU>：判断 C++ 编译器是 GCC
 # - $<CXX_COMPILER_ID:Clang>：判断 C++ 编译器是 Clang
 target_compile_options(Leta_options INTERFACE
-    $<$<OR:$<CXX_COMPILER_ID:GUN>,$<CXX_COMPILER_ID:Clang>>:
+    $<$<OR:$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:Clang>>:
     -Wall
     -Wextra
     -Wpedantic
     -fno-strict-aliasing
-    -Wno-builtin-macro-redefined
->
-    )
-
+    -Wno-builtin-macro-redefined>  )
 # 同时满足Linux 系统和GCC/Clang 编译器两个条件，才加选项；Windows/macOS 自动跳过。
 #选项-fPIC本质
 # - 全称：Position Independent Code，位置无关代码。
 # - 作用：编译生成的机器码不依赖具体的内存加载地址，同一个库可以被多个进程共享映射到不同的虚拟地址空间。
 # - 为什么加：编译动态库（.so）必须加这个选项；静态库如果后续要被链接进动态库，也需要加
 target_compile_options(Leta_options INTERFACE
-    $<$<AND:$<PLATFORM_ID:Linux>,$<or:$<CXX_COMPILER_ID:GUN>,$<CXX_COMPILER_ID:Clang>>>:
-    -fpic
+    $<$<AND:$<PLATFORM_ID:Linux>,$<OR:$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:Clang>>>:
+    -fPIC
 >
 )
 
@@ -36,7 +33,7 @@ target_compile_options(Leta_options INTERFACE
 # - 作用：链接时，把程序的所有符号（函数名、变量名）都加入到动态符号表中。
 # - 为什么加：用来支持栈回溯（backtrace）。程序崩溃打印调用栈时，需要从符号表解析函数名；不加这个选项，backtrace 只能拿到地址，看不到函数名，调试崩溃问题非常困难。
 target_link_options(Leta_options INTERFACE
-    $<$<AND:$<PLATFORM_ID:Linux>,$<OR:$<CXX_COMPILER_ID:GUN>,$<CXX_COMPILER_ID:Clang>>>:
+    $<$<AND:$<PLATFORM_ID:Linux>,$<OR:$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:Clang>>>:
     -rdynamic
 >
 )
@@ -64,7 +61,7 @@ target_compile_options(Leta_options INTERFACE
 #-RelWithDebInfo:带调试信息的发布版，优化级别和 Release 一致，但是保留调试符号，用于线上环境故障定位。
 target_compile_options(Leta_options INTERFACE
     $<$<CONFIG:Release>:-DNDEBUG>
-    $<$<CONFG:Release>:-O2>
+    $<$<CONFIG:Release>:-O2>
     $<$<CONFIG:Release>:-fno-omit-frame-pointer>
 
     $<$<CONFIG:RelWithDebInfo>:-DNDEBUG>

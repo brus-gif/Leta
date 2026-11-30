@@ -1,7 +1,7 @@
 #ifndef LETA_INCLUDE_LETA_LOGLEVEL_H
 #define LETA_INCLUDE_LETA_LOGLEVEL_H
-#include<../export.h>
-#include<../types.h>
+#include<Leta/export.h>
+#include<Leta/types.h>
 namespace Leta {
     class LETA_API LogLevel final
     {

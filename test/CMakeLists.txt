@@ -18,7 +18,7 @@ redefine_file_macro("$(LETA_TEST_SOURCES)")
 find_package(Threads REQUIRED)
 
 # 这个是赋值操作，旨在将可执行文件的输出路径赋值给LETA_TEST_OUTPUT_DIRRCTORY
-set(LETA_TEST_OUTPUT_DIRRCTORY "${PROJECT_SOURCE_DIR}/bin/tests")
+set(LETA_TEST_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/bin/tests")
 
 foreach(TEST_SOURCE IN LISTS LETA_TEST_SOURCES)
 # NAME_WE是可以提取文件名字主干，除去.cpp等后缀
@@ -28,8 +28,8 @@ foreach(TEST_SOURCE IN LISTS LETA_TEST_SOURCES)
 endif()
 add_executable("${TEST_NAME}" "${TEST_SOURCE}")
 
-target_link_libraries("${TEST_NAME}" PRIVATE Threads::Threads)
-# target_link_libraries("${TEST_NAME}" PRIVATE Leta Threads::Threads)
+# target_link_libraries("${TEST_NAME}" PRIVATE Threads::Threads)
+target_link_libraries("${TEST_NAME}" PRIVATE Leta Threads::Threads)
 
 # 1.set_target_properties()：给目标附加属性。属性是 CMake 目标的元数据，控制构建、输出、链接行为。
 # 2.PROPERTIES关键字：后面跟着一组属性名 属性值对。

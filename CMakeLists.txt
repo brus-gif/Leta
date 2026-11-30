@@ -40,7 +40,7 @@ option(LETA_BUILD_TOOLS "build tools" ON)
 # 3.set_property(...)：给CMAKE_BUILD_TYPE这个缓存变量加一个STRINGS属性，值是四个构建类型，作用是让 cmake-gui 里显示成下拉选择框，只能选这四个值；命令行传非法值不会拦截。
 # 4.message(STATUS ...)：在配置阶段打印当前的构建类型，方便用户确认。
 if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE Debug CACHE STRING FORCE)
+    set(CMAKE_BUILD_TYPE Debug CACHE STRING "Choose the type of build." FORCE)
 endif()
 
 set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel)

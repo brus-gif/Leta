@@ -1,6 +1,7 @@
-#ifndef LETA_SRC_LOGGER_BUFFER_H
-#define LETA_SRC_LOGGER_BUFFER_H
+#ifndef LETA_SRC_LOGGER_BUFFER_CONFIG_H
+#define LETA_SRC_LOGGER_BUFFER_CONFIG_H
 #include<cstddef>
+
 namespace Leta::detail{
 inline constexpr std::size_t LOG_MESSAGE_INLINE_CAPACITY=128;
 inline constexpr std::size_t PRINTF_FORMAT_INLINE_CAPACITY=128;

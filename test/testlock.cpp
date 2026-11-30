@@ -2,6 +2,9 @@
 #include<vector>
 #include<atomic>
 #include<chrono>
+#include<charconv>
+#include<numeric>
+#include<shared_mutex>
 #include<cstddef>
 #include<iomanip>
 #include<iostream>
@@ -10,6 +13,8 @@
 #include<stdexcept>
 #include<string_view>
 #include<thread>
+// #include <linux/delay.h>
+#include"Leta/types.h"
 constexpr int RUNS=7;
 u64 g_target=0;
 u64 g_Counter=0;
@@ -28,11 +33,11 @@ return base+(thread_index<remainder?1:0);
 //start_gate是为了让所有子线程阻塞在一块儿,等主线程开始计时,将start_gate减掉来让所有线程同一时间开始
 //finished是一个记录所有子线程结束的标记,最后一个子线程将它-1之后,会将主线程从finished的wait中唤醒,并让主线程记录时间
 template<class Operation>
-std::chrono::naoseconds BenchmarkThreads(std::size_t thread_count,Operation&&operation)
+std::chrono::nanoseconds BenchmarkThreads(std::size_t thread_count,Operation&&operation)
 {
 std:: latch ready(static_cast<std::ptrdiff_t>(thread_count));
 std::latch start_gate(1);
-std::latch finished(static_cast<std::ptrdiff_t>(thread_count))
+std::latch finished(static_cast<std::ptrdiff_t>(thread_count));
 std::vector<std::thread>threads;
 threads.reserve(thread_count);
 for(std::size_t thread_index=0;thread_index<thread_count;thread_index++)
@@ -49,16 +54,16 @@ finished.count_down();
 
 
 ready.wait();
-const auto begin=std::chrono::steady_colock::now();
+const auto begin=std::chrono::steady_clock::now();
 start_gate.count_down();
 finished.wait();
-const auto end=std::chrono::steady_colock::now();
+const auto end=std::chrono::steady_clock::now();
 
 for(std::thread&t:threads)
 {
-thread.join();
+t.join();
 }
-return std::chrono::duration_cast<std::chorono::nanoseconds>(end-begin);
+return std::chrono::duration_cast<std::chrono::nanoseconds>(end-begin);
 
 }
 
@@ -101,7 +106,8 @@ public:
         {
             while (m_mutex.test(std::memory_order_relaxed))
             {
-                cpu_relax();
+                // cpu_relax();
+asm volatile ("pause" ::: "memory");
             }
         }
     }
@@ -192,10 +198,10 @@ int main(int argc, char** argv)
     std::cout << "operations: " << g_target << ", average of " << RUNS << " runs\n\n";
 
     const std::vector<std::size_t> thread_counts = {1, 2, 4, 8, 10};
-    for (const std::size_t thread_count : thread_counts)
+    for (const std::size_t thread_count:thread_counts)
     {
         std::cout << "threads: " << thread_count << '\n';
-        PrintResult("pthread_spinlock::Spinlock", Run([&]() { return BenchmarkMutex<pans::Spinlock>(thread_count); }));
+        // PrintResult("pthread_spinlock::Spinlock", Run([&]() { return BenchmarkMutex<Leta::Spinlock>(thread_count); }));
         PrintResult("atomic_flag::Spinlock", Run([&]() { return BenchmarkMutex<Spinlock>(thread_count); }));
         PrintResult("atomic_wait", Run([&]() { return BenchmarkMutex<AtomicWaitLock>(thread_count); }));
         PrintResult("std::mutex", Run([&]() { return BenchmarkMutex<std::mutex>(thread_count); }));

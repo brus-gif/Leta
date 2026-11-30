@@ -1,13 +1,13 @@
 
 #GLOB_RECURSE：从当前 CMakeLists.txt 所在目录递归遍历所有子文件夹；
 
-file(GLOB_RECURSE LETA_SOURCE CONFIGURE_DEPENDS *cpp *.cc *.c)
+file(GLOB_RECURSE LETA_SOURCES CONFIGURE_DEPENDS *cpp *.cc *.c)
 file(GLOB_RECURSE LETA_HEADERS CONFIGURE_DEPENDS *.h *.hpp)
 
 
 # 把头文件一起写进去：IDE（CLion、VS）可以把头文件在项目树里展示出来,不会影响编译,CMake编译只看源文件。
 # 这里STATIC是创建静态库，创建好的静态库最后会在主CMakeLists文件被链接到最终的动态库上
-add_library(Leta STATIC ${LETA_SOURCE} ${LETA_HEADERS})
+add_library(Leta STATIC ${LETA_SOURCES} ${LETA_HEADERS})
 
 #给上面的Leta目标创建一个别名Leta::Leta。
 # 1.ALIAS别名目标不会生成新的库文件，只是一个名字映射，Leta::Leta和Leta指向完全同一个目标。
@@ -62,7 +62,7 @@ endif()
 #整体含义:只有 GCC / Clang编译器编译Leta库本身的时候,开启-Werror更严格的报警;MSVC不执行这段。
 #PRIVATE：这个-Werror只作用于Leta自己的源码，下游项目不会继承 “警告变错误”，下游可以宽松一点，框架库本身严格，业务代码不强制。
 target_compile_options(Leta PRIVATE 
-$<$<OR:$<CXX_COMPILER_ID:GUN>,$<CXX_COMPILER_ID:Clang>>
+$<$<OR:$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:Clang>>:
     -Werror
 >)
 

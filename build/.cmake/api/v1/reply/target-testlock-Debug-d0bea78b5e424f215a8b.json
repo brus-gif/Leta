@@ -2,7 +2,7 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "test/testlock"
+			"path" : "/home/brus/github/Leta/bin/tests/testlock"
 		}
 	],
 	"backtrace" : 1,

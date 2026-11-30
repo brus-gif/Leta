@@ -16,11 +16,14 @@
 			"target_link_libraries",
 			"target_compile_options",
 			"target_include_directories",
-			"target_compile_features"
+			"target_compile_features",
+			"set_source_files_properties",
+			"redefine_file_macro"
 		],
 		"files" : 
 		[
-			"Leta/CMakeLists.txt"
+			"Leta/CMakeLists.txt",
+			"cmake/function.cmake"
 		],
 		"nodes" : 
 		[
@@ -68,6 +71,36 @@
 				"file" : 0,
 				"line" : 19,
 				"parent" : 0
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 16,
+				"parent" : 0
+			},
+			{
+				"command" : 6,
+				"file" : 1,
+				"line" : 21,
+				"parent" : 8
+			},
+			{
+				"command" : 6,
+				"file" : 1,
+				"line" : 21,
+				"parent" : 8
+			},
+			{
+				"command" : 6,
+				"file" : 1,
+				"line" : 21,
+				"parent" : 8
+			},
+			{
+				"command" : 6,
+				"file" : 1,
+				"line" : 21,
+				"parent" : 8
 			}
 		]
 	},
@@ -141,6 +174,10 @@
 				{
 					"backtrace" : 3,
 					"define" : "LETA_DEBUG"
+				},
+				{
+					"backtrace" : 9,
+					"define" : "__FILE__=\"Leta/src/logger/apender.cc\""
 				}
 			],
 			"includes" : 
@@ -165,9 +202,255 @@
 			},
 			"sourceIndexes" : 
 			[
-				0,
-				1,
-				2,
+				0
+			]
+		},
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -std=gnu++20"
+				},
+				{
+					"backtrace" : 5,
+					"fragment" : "-Werror"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wextra"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wpedantic"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-fno-strict-aliasing"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wno-builtin-macro-redefined"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-fPIC"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-O0"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-g3"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-ggdb"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 3,
+					"define" : "LETA_DEBUG"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "__FILE__=\"Leta/src/logger/formatter.cc\""
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 6,
+					"path" : "/home/brus/github/Leta/Leta/include"
+				},
+				{
+					"backtrace" : 6,
+					"path" : "/home/brus/github/Leta/Leta/src"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					7
+				],
+				"standard" : "20"
+			},
+			"sourceIndexes" : 
+			[
+				1
+			]
+		},
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -std=gnu++20"
+				},
+				{
+					"backtrace" : 5,
+					"fragment" : "-Werror"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wextra"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wpedantic"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-fno-strict-aliasing"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wno-builtin-macro-redefined"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-fPIC"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-O0"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-g3"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-ggdb"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 3,
+					"define" : "LETA_DEBUG"
+				},
+				{
+					"backtrace" : 11,
+					"define" : "__FILE__=\"Leta/src/logger/log_level.cc\""
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 6,
+					"path" : "/home/brus/github/Leta/Leta/include"
+				},
+				{
+					"backtrace" : 6,
+					"path" : "/home/brus/github/Leta/Leta/src"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					7
+				],
+				"standard" : "20"
+			},
+			"sourceIndexes" : 
+			[
+				2
+			]
+		},
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -std=gnu++20"
+				},
+				{
+					"backtrace" : 5,
+					"fragment" : "-Werror"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wextra"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wpedantic"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-fno-strict-aliasing"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-Wno-builtin-macro-redefined"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-fPIC"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-O0"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-g3"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-ggdb"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 3,
+					"define" : "LETA_DEBUG"
+				},
+				{
+					"backtrace" : 12,
+					"define" : "__FILE__=\"Leta/src/logger/logger.cc\""
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 6,
+					"path" : "/home/brus/github/Leta/Leta/include"
+				},
+				{
+					"backtrace" : 6,
+					"path" : "/home/brus/github/Leta/Leta/src"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					7
+				],
+				"standard" : "20"
+			},
+			"sourceIndexes" : 
+			[
 				3
 			]
 		}
@@ -282,7 +565,7 @@
 			[
 				1
 			],
-			"compileGroupIndex" : 0,
+			"compileGroupIndex" : 1,
 			"path" : "Leta/src/logger/formatter.cc",
 			"sourceGroupIndex" : 0
 		},
@@ -292,7 +575,7 @@
 			[
 				1
 			],
-			"compileGroupIndex" : 0,
+			"compileGroupIndex" : 2,
 			"path" : "Leta/src/logger/log_level.cc",
 			"sourceGroupIndex" : 0
 		},
@@ -302,7 +585,7 @@
 			[
 				1
 			],
-			"compileGroupIndex" : 0,
+			"compileGroupIndex" : 3,
 			"path" : "Leta/src/logger/logger.cc",
 			"sourceGroupIndex" : 0
 		},

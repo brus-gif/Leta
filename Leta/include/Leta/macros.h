@@ -10,7 +10,7 @@
 #define LETA_ASSERT(x)\
 if(!(x)) [[unlikely]]\
 { \
-LETA_LOG_FATAL(PANS_LOG_ROOT())<<"Assert failed:"<<#x<< "\nStacktrace"<<Leta::GetBacktrace();\
+/*LETA_LOG_FATAL(LETA_LOG_ROOT())<<"Assert failed:"<<#x<< "\nStacktrace"<<Leta::GetBacktrace();*/\
 assert(x);\
 }\
 else{}
@@ -19,7 +19,7 @@ else{}
 #define LETA_ASSERT2(x ,w)\
 if(!(x)) [[unlikely]]\
 {\
-LETA_LOG_FATAL(LETA_LOG_ROOT())<<"Assert"<<#x<<"failed.["<<w<<"].\nStacktrace:\n"<<pans::GetBacktrace();\
+/*LETA_LOG_FATAL(LETA_LOG_ROOT())<<"Assert"<<#x<<"failed.["<<w<<"].\nStacktrace:\n"<<pans::GetBacktrace();*/\
 assert(x);\
 }\
 else{}
@@ -44,6 +44,14 @@ if(x)[[likely]] break;\
 LETA_ASSERT(x);\
 return;\
 }while(0)
+
+#define ASSERT_RETNONE2(x,info)\
+do{\
+if(x)[[likely]] break;\
+LETA_ASSERT(x);\
+return;\
+}while(0)
+
 
 #define ASSERT_NOEFFECT(x)\
 do{\
